@@ -3,228 +3,417 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тёплые Полы и Ламинат - Душанбе, Базар Кушониён</title>
+    <title>Ламинат & Тёплые Полы | Душанбе - Кушониён</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-        body { font-family: 'Roboto', sans-serif; }
-        .hero-bg {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
-                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Animated gradient background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Pulse glow */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4); }
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            background-attachment: fixed;
             background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
         }
-        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
-        .btn-warm {
-            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-            transition: all 0.3s;
+        
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        .btn-warm:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .text-warm { color: #ff6b35; }
-        .bg-warm { background-color: #ff6b35; }
+        
+        /* Text reveal animation */
+        .reveal-text {
+            animation: revealText 1.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes revealText {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Card hover effect */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% { left: 200%; }
+        }
+        
+        /* Phone pulse */
+        .phone-pulse {
+            animation: phonePulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes phonePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ee7752, #e73c7e);
+            border-radius: 5px;
+        }
+        
+        /* Loading animation */
+        .loader {
+            border-top-color: #3498db;
+            -webkit-animation: spinner 1.5s linear infinite;
+            animation: spinner 1.5s linear infinite;
+        }
+        
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Heat wave animation */
+        .heat-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,100,50,0.3) 0%, transparent 70%);
+            animation: heatWave 4s ease-in-out infinite;
+        }
+        
+        @keyframes heatWave {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        /* Navigation blur */
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.8);
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Interactive map placeholder */
+        .map-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: mapPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes mapPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,107,107,0.7); }
+            50% { transform: scale(1.2); box-shadow: 0 0 0 20px rgba(255,107,107,0); }
+        }
     </style>
 </head>
-<body class="bg-gray-50">
+<body class="bg-gray-900 text-white">
 
-    <!-- Верхняя панель с контактами -->
-    <div class="bg-gray-900 text-white py-3">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm">
-            <div class="flex items-center gap-6 mb-2 md:mb-0">
-                <span><i class="fas fa-map-marker-alt text-warm mr-2"></i>г. Душанбе, Базар Кушониён</span>
-                <span><i class="fas fa-clock text-warm mr-2"></i>Пн-Сб: 8:00 - 18:00</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:+992170000067" class="hover:text-warm transition"><i class="fas fa-phone mr-1"></i>+992 17 000-00-67</a>
-                <a href="tel:+992905556767" class="hover:text-warm transition"><i class="fas fa-mobile-alt mr-1"></i>+992 90 555-67-67</a>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-600 rounded-lg flex items-center justify-center float">
+                        <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="font-display text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-red-600">
+                        KUSHONIYON
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#products" class="text-gray-800 hover:text-orange-600 font-semibold transition-colors">Продукция</a>
+                    <a href="#warm-floors" class="text-gray-800 hover:text-orange-600 font-semibold transition-colors">Тёплые полы</a>
+                    <a href="#about" class="text-gray-800 hover:text-orange-600 font-semibold transition-colors">О нас</a>
+                    <a href="#contact" class="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-full font-bold hover:shadow-lg transform hover:scale-105 transition-all">
+                        Контакты
+                    </a>
+                </div>
+                
+                <button class="md:hidden text-gray-800" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
             </div>
         </div>
-    </div>
-
-    <!-- Навигация -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 bg-warm rounded-full flex items-center justify-center text-white text-2xl">
-                    <i class="fas fa-fire-alt"></i>
-                </div>
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-800">Тёплый Дом</h1>
-                    <p class="text-xs text-gray-500">Тёплые полы и ламинат</p>
-                </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#products" class="block px-3 py-2 text-gray-800 font-semibold">Продукция</a>
+                <a href="#warm-floors" class="block px-3 py-2 text-gray-800 font-semibold">Тёплые полы</a>
+                <a href="#about" class="block px-3 py-2 text-gray-800 font-semibold">О нас</a>
+                <a href="#contact" class="block px-3 py-2 text-orange-600 font-bold">Контакты</a>
             </div>
-            <div class="hidden md:flex gap-8">
-                <a href="#warm-floor" class="text-gray-700 hover:text-warm font-medium transition">Тёплые полы</a>
-                <a href="#laminat" class="text-gray-700 hover:text-warm font-medium transition">Ламинат</a>
-                <a href="#accessories" class="text-gray-700 hover:text-warm font-medium transition">Комплектующие</a>
-                <a href="#contact" class="text-gray-700 hover:text-warm font-medium transition">Контакты</a>
-            </div>
-            <a href="tel:+992905556767" class="btn-warm text-white px-6 py-3 rounded-full font-bold md:hidden">
-                <i class="fas fa-phone"></i>
-            </a>
-            <a href="tel:+992905556767" class="btn-warm text-white px-6 py-3 rounded-full font-bold hidden md:block">
-                <i class="fas fa-phone mr-2"></i>Позвонить
-            </a>
         </div>
     </nav>
 
-    <!-- Главный экран -->
-    <section class="hero-bg h-screen flex items-center justify-center text-white text-center px-4">
-        <div class="max-w-4xl">
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">Тепло и уют в вашем доме</h2>
-            <p class="text-xl md:text-2xl mb-8 text-gray-200">Качественные тёплые полы и ламинат по лучшим ценам в Душанбе</p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#warm-floor" class="btn-warm text-white px-8 py-4 rounded-full font-bold text-lg">
-                    <i class="fas fa-fire mr-2"></i>Тёплые полы
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden gradient-bg">
+        <div class="absolute inset-0 bg-black/30"></div>
+        
+        <!-- Animated background elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl animate-spin" style="animation-duration: 20s;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal-text">
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                    <span class="block text-white drop-shadow-2xl">Премиум Ламинат</span>
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-400 mt-2">& Тёплые Полы</span>
+                </h1>
+            </div>
+            
+            <p class="reveal-text text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto font-light" style="animation-delay: 0.3s;">
+                Элитные напольные покрытия и системы обогрева в Душанбе. <br>
+                <span class="font-semibold text-yellow-300">Рынок Кушониён — ваш надёжный поставщик!</span>
+            </p>
+            
+            <div class="reveal-text flex flex-col sm:flex-row gap-4 justify-center items-center" style="animation-delay: 0.6s;">
+                <a href="tel:+992905556767" class="phone-pulse px-8 py-4 bg-white text-gray-900 rounded-full font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all flex items-center gap-2">
+                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    Позвонить сейчас
                 </a>
-                <a href="#laminat" class="bg-white text-gray-800 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition">
-                    <i class="fas fa-layer-group mr-2"></i>Ламинат
+                <a href="#products" class="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-gray-900 transition-all flex items-center gap-2">
+                    <i data-lucide="grid" class="w-5 h-5"></i>
+                    Смотреть каталог
                 </a>
             </div>
+            
+            <!-- Stats -->
+            <div class="reveal-text mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto" style="animation-delay: 0.9s;">
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-3xl font-bold text-white">10+</div>
+                    <div class="text-sm text-white/80">лет опыта</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-3xl font-bold text-white">5000+</div>
+                    <div class="text-sm text-white/80">довольных клиентов</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-3xl font-bold text-white">50+</div>
+                    <div class="text-sm text-white/80">видов ламината</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-3xl font-bold text-white">100%</div>
+                    <div class="text-sm text-white/80">гарантия качества</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
         </div>
     </section>
 
-    <!-- Преимущества -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-            <div class="p-6">
-                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-warm text-3xl">
-                    <i class="fas fa-award"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Гарантия качества</h3>
-                <p class="text-gray-600">Только проверенные производители</p>
-            </div>
-            <div class="p-6">
-                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-warm text-3xl">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Монтаж под ключ</h3>
-                <p class="text-gray-600">Профессиональная установка</p>
-            </div>
-            <div class="p-6">
-                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-warm text-3xl">
-                    <i class="fas fa-tags"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Низкие цены</h3>
-                <p class="text-gray-600">Работаем без посредников</p>
-            </div>
-            <div class="p-6">
-                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-warm text-3xl">
-                    <i class="fas fa-shipping-fast"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Быстрая доставка</h3>
-                <p class="text-gray-600">По Душанбе и области</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Тёплые полы -->
-    <section id="warm-floor" class="py-20 bg-gray-100">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Тёплые полы</h2>
-                <p class="text-gray-600 text-lg">Электрические и водяные системы обогрева</p>
+    <!-- Features Section -->
+    <section id="about" class="py-20 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-900 mb-4">Почему выбирают нас?</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-orange-500 to-red-600 mx-auto rounded-full"></div>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Товар 1 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Кабельный тёплый пол</h3>
-                        <p class="text-gray-600 mb-4">Нагревательный кабель под плитку, 150 Вт/м²</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-2xl font-bold text-warm">от 120 сом/м²</span>
-                            <button class="bg-warm text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">Заказать</button>
-                        </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-xl border border-gray-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-400/20 to-red-600/20 rounded-bl-full transform translate-x-16 -translate-y-16 group-hover:translate-x-8 group-hover:-translate-y-8 transition-transform"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-600 rounded-2xl flex items-center justify-center mb-6 transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="award" class="w-8 h-8 text-white"></i>
                     </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Премиум качество</h3>
+                    <p class="text-gray-600 leading-relaxed">Только сертифицированная продукция от ведущих мировых производителей. Гарантия до 25 лет.</p>
                 </div>
-
-                <!-- Товар 2 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Плёночный тёплый пол</h3>
-                        <p class="text-gray-600 mb-4">Инфракрасная плёнка под ламинат, 220 Вт/м²</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-2xl font-bold text-warm">от 150 сом/м²</span>
-                            <button class="bg-warm text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">Заказать</button>
-                        </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-xl border border-gray-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-bl-full transform translate-x-16 -translate-y-16 group-hover:translate-x-8 group-hover:-translate-y-8 transition-transform"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl flex items-center justify-center mb-6 transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="thermometer" class="w-8 h-8 text-white"></i>
                     </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Тёплые полы</h3>
+                    <p class="text-gray-600 leading-relaxed">Современные системы обогрева с экономией энергии до 30%. Совместимы с любым ламинатом.</p>
                 </div>
-
-                <!-- Товар 3 -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Маты с кабелем</h3>
-                        <p class="text-gray-600 mb-4">Готовые маты для быстрого монтажа</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-2xl font-bold text-warm">от 180 сом/м²</span>
-                            <button class="bg-warm text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">Заказать</button>
-                        </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-xl border border-gray-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-green-400/20 to-teal-600/20 rounded-bl-full transform translate-x-16 -translate-y-16 group-hover:translate-x-8 group-hover:-translate-y-8 transition-transform"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-teal-600 rounded-2xl flex items-center justify-center mb-6 transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="truck" class="w-8 h-8 text-white"></i>
                     </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Быстрая доставка</h3>
+                    <p class="text-gray-600 leading-relaxed">Доставка по Душанбе и всему Таджикистану. Профессиональный монтаж за 1 день.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Ламинат -->
-    <section id="laminat" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Ламинат</h2>
-                <p class="text-gray-600 text-lg">Большой выбор цветов и текстур</p>
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-900 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-orange-500 font-semibold tracking-wider uppercase text-sm">Каталог</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-2 mb-4">Наши продукты</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-orange-500 to-red-600 mx-auto rounded-full"></div>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <!-- Ламинат 1 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition duration-300 border">
-                    <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=400" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="font-bold mb-1">Дуб белый</h3>
-                        <p class="text-sm text-gray-500 mb-3">32 класс, 8 мм</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-lg font-bold text-warm">85 сом/м²</span>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Laminate 33 class -->
+                <div class="group relative overflow-hidden rounded-3xl bg-gray-800 shadow-2xl card-hover">
+                    <div class="h-64 bg-gradient-to-br from-amber-700 to-amber-900 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581094794329-cdab2d3e7b33?w=800&q=80')] bg-cover bg-center opacity-60 mix-blend-overlay"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">ХИТ</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Ламинат 33 класс</h3>
+                        <p class="text-gray-400 mb-4">Коммерческий класс прочности. Идеален для офисов и высокотрафиковых зон.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-orange-400">от 120 сомони/м²</span>
+                            <button class="p-3 bg-orange-500 rounded-full hover:bg-orange-600 transition-colors">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-white"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Ламинат 2 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition duration-300 border">
-                    <img src="https://images.unsplash.com/photo-1591825729269-caeb344f6df2?w=400" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="font-bold mb-1">Дуб натуральный</h3>
-                        <p class="text-sm text-gray-500 mb-3">33 класс, 8 мм</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-lg font-bold text-warm">95 сом/м²</span>
+                
+                <!-- Laminate 32 class -->
+                <div class="group relative overflow-hidden rounded-3xl bg-gray-800 shadow-2xl card-hover">
+                    <div class="h-64 bg-gradient-to-br from-stone-600 to-stone-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80')] bg-cover bg-center opacity-60 mix-blend-overlay"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Ламинат 32 класс</h3>
+                        <p class="text-gray-400 mb-4">Универсальный выбор для квартир и домов. Баланс цены и качества.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-orange-400">от 85 сомони/м²</span>
+                            <button class="p-3 bg-orange-500 rounded-full hover:bg-orange-600 transition-colors">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-white"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Ламинат 3 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition duration-300 border">
-                    <img src="https://images.unsplash.com/photo-1541123603104-512919d6a96c?w=400" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="font-bold mb-1">Орех тёмный</h3>
-                        <p class="text-sm text-gray-500 mb-3">33 класс, 10 мм</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-lg font-bold text-warm">110 сом/м²</span>
-                        </div>
+                
+                <!-- Waterproof -->
+                <div class="group relative overflow-hidden rounded-3xl bg-gray-800 shadow-2xl card-hover">
+                    <div class="h-64 bg-gradient-to-br from-blue-800 to-blue-950 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80')] bg-cover bg-center opacity-60 mix-blend-overlay"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">NEW</div>
                     </div>
-                </div>
-
-                <!-- Ламинат 4 -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover transition duration-300 border">
-                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="font-bold mb-1">Серый камень</h3>
-                        <p class="text-sm text-gray-500 mb-3">34 класс, 12 мм</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-lg font-bold text-warm">130 сом/м²</span>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Влагостойкий</h3>
+                        <p class="text-gray-400 mb-4">Для кухни и ванной. Защита от влаги до 72 часов. Aqua-stop технология.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-orange-400">от 150 сомони/м²</span>
+                            <button class="p-3 bg-orange-500 rounded-full hover:bg-orange-600 transition-colors">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-white"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -232,173 +421,324 @@
         </div>
     </section>
 
-    <!-- Комплектующие -->
-    <section id="accessories" class="py-20 bg-gray-100">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Комплектующие</h2>
-                <p class="text-gray-600 text-lg">Всё необходимое для монтажа</p>
-            </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-xl shadow text-center">
-                    <i class="fas fa-thermometer-half text-4xl text-warm mb-4"></i>
-                    <h3 class="font-bold">Терморегуляторы</h3>
-                    <p class="text-warm font-bold mt-2">от 350 сом</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow text-center">
-                    <i class="fas fa-arrow-down text-4xl text-warm mb-4"></i>
-                    <h3 class="font-bold">Подложка</h3>
-                    <p class="text-warm font-bold mt-2">от 15 сом/м²</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow text-center">
-                    <i class="fas fa-border-style text-4xl text-warm mb-4"></i>
-                    <h3 class="font-bold">Плинтуса</h3>
-                    <p class="text-warm font-bold mt-2">от 25 сом/м</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow text-center">
-                    <i class="fas fa-spray-can text-4xl text-warm mb-4"></i>
-                    <h3 class="font-bold">Герметик</h3>
-                    <p class="text-warm font-bold mt-2">от 80 сом</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Почему выбирают нас -->
-    <section class="py-20 bg-warm text-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-12">Почему выбирают нас</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-check text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Работаем с 2015 года</h3>
-                            <p class="text-white/90">Более 9 лет опыта в сфере отопления и напольных покрытий</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-check text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Более 5000 довольных клиентов</h3>
-                            <p class="text-white/90">Установили тёплые полы в домах, квартирах и офисах</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-check text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Бесплатный замер</h3>
-                            <p class="text-white/90">Приедем, рассчитаем и проконсультируем бесплатно</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-8 backdrop-blur">
-                    <h3 class="text-2xl font-bold mb-6">Получить консультацию</h3>
-                    <form class="space-y-4">
-                        <input type="text" placeholder="Ваше имя" class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none">
-                        <input type="tel" placeholder="Номер телефона" class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none">
-                        <textarea placeholder="Что вас интересует?" rows="3" class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none"></textarea>
-                        <button type="submit" class="w-full bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-gray-800 transition">
-                            Отправить заявку
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Контакты -->
-    <section id="contact" class="py-20 bg-gray-900 text-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <!-- Warm Floors Section -->
+    <section id="warm-floors" class="py-20 bg-gray-950 relative overflow-hidden">
+        <div class="heat-wave"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h2 class="text-4xl font-bold mb-6">Контакты</h2>
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 bg-warm rounded-full flex items-center justify-center text-2xl">
-                                <i class="fas fa-map-marker-alt"></i>
+                    <span class="text-orange-500 font-semibold tracking-wider uppercase text-sm">Комфорт</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-2 mb-6">Тёплые полы под ламинат</h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Электрические и водяные системы обогрева, совместимые с ламинатом. 
+                        Равномерный прогрев помещения, экономия на отоплении, комфортная температура круглый год.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="zap" class="w-6 h-6 text-orange-500"></i>
                             </div>
                             <div>
-                                <p class="text-gray-400">Адрес</p>
-                                <p class="text-xl font-bold">г. Душанбе, Базар Кушониён</p>
-                                <p class="text-sm text-gray-500">Рядом с центральным входом</p>
+                                <h4 class="text-white font-bold text-lg">Электрический тёплый пол</h4>
+                                <p class="text-gray-400">Кабельный и плёночный. Простой монтаж, терморегулятор в подарок.</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 bg-warm rounded-full flex items-center justify-center text-2xl">
-                                <i class="fas fa-phone"></i>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="droplets" class="w-6 h-6 text-blue-500"></i>
                             </div>
                             <div>
-                                <p class="text-gray-400">Телефон (городской)</p>
-                                <a href="tel:+992170000067" class="text-2xl font-bold hover:text-warm transition">+992 17 000-00-67</a>
+                                <h4 class="text-white font-bold text-lg">Водяной тёплый пол</h4>
+                                <p class="text-gray-400">Подключение к котлу. Самая экономичная система отопления.</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 bg-warm rounded-full flex items-center justify-center text-2xl">
-                                <i class="fas fa-mobile-alt"></i>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-green-500"></i>
                             </div>
                             <div>
-                                <p class="text-gray-400">Телефон (мобильный)</p>
-                                <a href="tel:+992905556767" class="text-2xl font-bold hover:text-warm transition">+992 90 555-67-67</a>
-                                <p class="text-sm text-green-400"><i class="fab fa-whatsapp mr-1"></i>WhatsApp доступен</p>
+                                <h4 class="text-white font-bold text-lg">Подложка для тёплого пола</h4>
+                                <p class="text-gray-400">Специальная теплоотражающая подложка. Усиление эффекта до 40%.</p>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="mt-8 flex gap-4">
-                        <a href="https://wa.me/992905556767" class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-xl hover:bg-green-600 transition">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="#" class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-xl hover:bg-blue-600 transition">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                        <a href="#" class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-xl hover:bg-pink-600 transition">
-                            <i class="fab fa-instagram"></i>
-                        </a>
+                    <div class="glass-dark rounded-2xl p-6 inline-block">
+                        <p class="text-orange-400 font-bold text-xl mb-1">Бесплатный расчёт системы</p>
+                        <p class="text-gray-400 text-sm">При заказе монтажа — проектирование в подарок!</p>
                     </div>
                 </div>
                 
-                <div class="bg-gray-800 rounded-2xl p-2 h-96">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3119.742748988662!2d68.7863!3d38.5737!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b5d16c5e6c3f9d%3A0x9c7c0c0c0c0c0c0c!2z0JHQvtC90LjQutC-0LvRjNGB0LrQuNC5INCw0LrQsNC00LXQvNC40Y8g0JrRg9C90L7QstC40Yc!5e0!3m2!1sru!2s!4v1234567890"
-                        width="100%" 
-                        height="100%" 
-                        style="border:0; border-radius: 12px;" 
-                        allowfullscreen="" 
-                        loading="lazy">
-                    </iframe>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-600 rounded-3xl transform rotate-3 opacity-20"></div>
+                    <div class="relative bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border border-gray-800">
+                        <div class="h-96 bg-[url('https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80')] bg-cover bg-center relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <div class="glass-dark rounded-2xl p-4 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-bold">Температура пола</p>
+                                        <p class="text-orange-400 text-2xl font-bold">28°C</p>
+                                    </div>
+                                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center pulse-glow">
+                                        <i data-lucide="flame" class="w-8 h-8 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Футер -->
-    <footer class="bg-black text-white py-8 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
-            <div class="flex items-center gap-3 mb-4 md:mb-0">
-                <div class="w-10 h-10 bg-warm rounded-full flex items-center justify-center">
-                    <i class="fas fa-fire-alt"></i>
+    <!-- Location Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="map-container rounded-3xl h-96 relative overflow-hidden shadow-2xl">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80')] bg-cover bg-center opacity-50"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="glass-dark rounded-2xl p-6 text-center max-w-sm">
+                                <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 pulse-glow">
+                                    <i data-lucide="map-pin" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h3 class="text-white font-bold text-xl mb-2">Мы на рынке Кушониён</h3>
+                                <p class="text-gray-300">г. Душанбе, Таджикистан</p>
+                                <p class="text-orange-400 font-semibold mt-2">Павильон №45-46</p>
+                            </div>
+                        </div>
+                        <div class="map-dot" style="top: 40%; left: 50%;"></div>
+                    </div>
                 </div>
-                <span class="text-xl font-bold">Тёплый Дом</span>
+                
+                <div class="order-1 lg:order-2">
+                    <span class="text-orange-500 font-semibold tracking-wider uppercase text-sm">Локация</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-6">Приходите к нам!</h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Наш магазин расположен на центральном рынке Кушониён в Душанбе. 
+                        Удобный подъезд, парковка, шоу-рум с образцами всех покрытий.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-lg border border-gray-100">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i data-lucide="clock" class="w-6 h-6 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Режим работы</p>
+                                <p class="text-gray-600">Ежедневно: 8:00 - 18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-lg border border-gray-100">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i data-lucide="credit-card" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Оплата</p>
+                                <p class="text-gray-600">Наличные, переводы, рассрочка</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <p class="text-gray-500 text-center md:text-right">
-                © 2024 Все права защищены<br>
-                г. Душанбе, Базар Кушониён | +992 17 000-00-67 | +992 90 555-67-67
-            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-900 to-black"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Свяжитесь с нами</h2>
+                <p class="text-gray-400 text-xl">Звоните прямо сейчас — бесплатная консультация!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <a href="tel:+992905556767" class="group">
+                    <div class="glass-dark rounded-3xl p-8 text-center card-hover border border-orange-500/30 hover:border-orange-500 transition-colors">
+                        <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6 phone-pulse group-hover:scale-110 transition-transform">
+                            <i data-lucide="smartphone" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Основной номер</h3>
+                        <p class="text-2xl font-bold text-orange-400 mb-2">+992 905 55 67 67</p>
+                        <p class="text-gray-400 text-sm">WhatsApp / Telegram</p>
+                    </div>
+                </a>
+                
+                <a href="tel:+992170000067" class="group">
+                    <div class="glass-dark rounded-3xl p-8 text-center card-hover border border-blue-500/30 hover:border-blue-500 transition-colors">
+                        <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 phone-pulse group-hover:scale-110 transition-transform" style="animation-delay: 0.5s;">
+                            <i data-lucide="phone" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Городской</h3>
+                        <p class="text-2xl font-bold text-blue-400 mb-2">+992 17 000 00 67</p>
+                        <p class="text-gray-400 text-sm">Стационарный</p>
+                    </div>
+                </a>
+                
+                <a href="tel:+992986073131" class="group">
+                    <div class="glass-dark rounded-3xl p-8 text-center card-hover border border-green-500/30 hover:border-green-500 transition-colors">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 phone-pulse group-hover:scale-110 transition-transform" style="animation-delay: 1s;">
+                            <i data-lucide="headphones" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Менеджер</h3>
+                        <p class="text-2xl font-bold text-green-400 mb-2">+992 98 607 31 31</p>
+                        <p class="text-gray-400 text-sm">Прямая линия</p>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Quick CTA -->
+            <div class="mt-16 text-center">
+                <div class="inline-block glass-dark rounded-3xl p-8 border border-white/10">
+                    <p class="text-gray-400 mb-4">Или напишите нам в мессенджеры</p>
+                    <div class="flex gap-4 justify-center">
+                        <button class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform hover:shadow-lg hover:shadow-green-500/50">
+                            <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+                        </button>
+                        <button class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform hover:shadow-lg hover:shadow-blue-500/50">
+                            <i data-lucide="send" class="w-7 h-7 text-white"></i>
+                        </button>
+                        <button class="w-14 h-14 bg-purple-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform hover:shadow-lg hover:shadow-purple-500/50">
+                            <i data-lucide="instagram" class="w-7 h-7 text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold text-white">KUSHONIYON</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Премиум напольные покрытия и системы обогрева в Душанбе с 2014 года.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Продукция</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Ламинат 33 класс</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Ламинат 32 класс</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Влагостойкий</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Тёплые полы</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Укладка ламината</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Монтаж тёплого пола</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Доставка</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition-colors">Консультация</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Душанбе, рынок Кушониён</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +992 905 55 67 67</li>
+                        <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i> 8:00 - 18:00 ежедневно</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm">© 2024 KUSHONIYON. Все права защищены.</p>
+                <p class="text-gray-600 text-sm mt-2 md:mt-0">Made with <span class="text-red-500">♥</span> in Tajikistan</p>
+            </div>
         </div>
     </footer>
 
-    <!-- Кнопка звонка (мобильная) -->
-    <a href="tel:+992905556767" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-2xl md:hidden animate-pulse z-50">
-        <i class="fas fa-phone"></i>
-    </a>
-
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.card-hover').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+        
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        // Add shimmer effect to buttons on hover
+        document.querySelectorAll('button, .shimmer').forEach(btn => {
+            btn.classList.add('shimmer');
+        });
+    </script>
 </body>
 </html>
